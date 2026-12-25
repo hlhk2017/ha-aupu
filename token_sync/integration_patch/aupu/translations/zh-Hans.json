@@ -1,0 +1,110 @@
+{
+  "title": "奥普智能",
+  "config": {
+    "step": {
+      "user": {
+        "title": "选择登录方式",
+        "description": "可以用奥普智能小程序绑定的中国大陆手机号短信登录，也可以粘贴从小程序抓包里取到的访问令牌。打开这个菜单不会发送短信。",
+        "menu_options": {
+          "sms": "手机号 + 验证码",
+          "token": "已有访问令牌"
+        }
+      },
+      "sms": {
+        "title": "短信登录",
+        "description": "点击提交会请求发送一条验证码，不会自动重发。手机号不会保存。",
+        "data": {
+          "phone": "手机号（+86）"
+        }
+      },
+      "sms_code": {
+        "title": "输入短信验证码",
+        "description": "输入刚收到的六位验证码。本地流程十分钟内有效，最多提交五次。",
+        "data": {
+          "verification_code": "短信验证码"
+        }
+      },
+      "token": {
+        "title": "连接奥普云",
+        "description": "粘贴奥普智能小程序 / 抓包里的访问令牌（JWT）。令牌保存在配置项里，集成会跟踪到期时间并提前提醒重新授权。",
+        "data": {
+          "access_token": "访问令牌"
+        }
+      },
+      "device": {
+        "title": "选择浴霸设备",
+        "data": {
+          "device_id": "设备"
+        }
+      },
+      "devices": {
+        "title": "选择要加载的设备",
+        "description": "已自动发现这个账号下所有受支持的设备，默认全选。取消勾选某台即可不加载它；全部勾选表示加载账号下全部设备（以后新增的设备也会自动加载）。",
+        "data": {
+          "device_ids": "要加载的设备"
+        }
+      },
+      "reauth": {
+        "title": "重新授权奥普账户",
+        "description": "访问令牌已到期或被拒绝。可以重新用短信登录，或粘贴同一账户的新令牌。",
+        "menu_options": {
+          "reauth_sms": "手机号 + 验证码",
+          "reauth_confirm": "输入新访问令牌"
+        }
+      },
+      "reauth_confirm": {
+        "title": "重新授权奥普账户",
+        "description": "输入一个仍能访问当前设备的新访问令牌。原设备与实体会保留。",
+        "data": {
+          "access_token": "新访问令牌"
+        }
+      },
+      "reconfigure": {
+        "title": "更新奥普账户令牌",
+        "description": "输入原设备所属账户的新访问令牌。",
+        "data": {
+          "access_token": "新访问令牌"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "访问令牌无效或已到期。",
+      "cannot_connect": "无法连接奥普云服务。",
+      "wrong_account": "这个账户无法访问原来配置的浴霸。",
+      "invalid_phone": "请输入中国大陆 11 位手机号。",
+      "sms_cooldown": "距离上次请求不足 60 秒，请先查看手机。",
+      "cannot_send_sms": "短信请求被拒绝，未自动重试。",
+      "sms_delivery_uncertain": "无法确认是否已发送。若已收到，请输入验证码；没有自动重发。",
+      "invalid_sms_code": "请输入六位数字验证码。",
+      "sms_login_rejected": "验证码登录被拒绝，请核对验证码和账户。",
+      "no_selected_device": "请至少选择一台设备。"
+    },
+    "abort": {
+      "no_devices": "账户中没有受支持的奥普浴霸。",
+      "already_configured": "这台浴霸已经配置。",
+      "reauth_successful": "重新授权完成。",
+      "reconfigure_successful": "配置已更新。",
+      "sms_flow_expired": "登录流程已超过本地十分钟期限，请重新开始。",
+      "sms_attempts_exhausted": "本次登录尝试次数已用完，请重新开始。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "选择要加载的奥普设备",
+        "description": "取消勾选某台设备即可把它从 Home Assistant 排除；全部勾选表示加载账号下全部设备（以后新增的设备也会自动加载）。修改后集成会自动重载。",
+        "data": {
+          "device_ids": "要加载的设备"
+        }
+      }
+    },
+    "error": {
+      "no_selected_device": "请至少选择一台设备。"
+    },
+    "abort": {
+      "invalid_auth": "访问令牌无效或已到期。",
+      "cannot_connect": "无法连接奥普云服务。",
+      "no_devices": "账户中没有受支持的奥普浴霸。"
+    }
+  }
+}

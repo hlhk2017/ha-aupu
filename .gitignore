@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.DS_Store
+
+# token_sync 构建产物
+token_sync/build/
+token_sync/dist/
+token_sync/*.spec
+token_sync/_backup/
+token_sync/integration_patch/**/_backup/
+
+# 本地抓包与令牌
+*.har
+*.reqable

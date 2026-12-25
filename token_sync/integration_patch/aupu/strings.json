@@ -1,0 +1,110 @@
+{
+  "title": "奥普智能",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Choose login method",
+        "description": "Sign in with the mainland China phone bound to your AUPU account, or paste an existing access token captured from the mini-program. Opening this menu sends no SMS.",
+        "menu_options": {
+          "sms": "Phone + SMS code",
+          "token": "Existing access token"
+        }
+      },
+      "sms": {
+        "title": "SMS login",
+        "description": "Submitting requests one verification SMS. It is never resent automatically. The phone number is not stored.",
+        "data": {
+          "phone": "Phone number (+86)"
+        }
+      },
+      "sms_code": {
+        "title": "Enter verification code",
+        "description": "Enter the six-digit code. This local flow expires after ten minutes and allows five attempts.",
+        "data": {
+          "verification_code": "Verification code"
+        }
+      },
+      "token": {
+        "title": "Connect AUPU cloud",
+        "description": "Paste the Bearer token (JWT) from the AUPU mini-program / capture. It is stored in the config entry and monitored for expiry.",
+        "data": {
+          "access_token": "Access token"
+        }
+      },
+      "device": {
+        "title": "Choose a device",
+        "data": {
+          "device_id": "Device"
+        }
+      },
+      "devices": {
+        "title": "Choose devices to load",
+        "description": "All supported devices under this account are discovered automatically. Uncheck any device to exclude it; leaving all checked keeps loading every device, including ones added later.",
+        "data": {
+          "device_ids": "Devices to load"
+        }
+      },
+      "reauth": {
+        "title": "Reauthorize AUPU",
+        "description": "The access token expired or was rejected. Log in again with SMS, or paste a new token for the same account.",
+        "menu_options": {
+          "reauth_sms": "Phone + SMS code",
+          "reauth_confirm": "New access token"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthorize AUPU",
+        "description": "Enter a new access token that can still access the configured device. Existing entities are preserved.",
+        "data": {
+          "access_token": "New access token"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure AUPU",
+        "description": "Enter a new access token for the configured device.",
+        "data": {
+          "access_token": "New access token"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The access token is invalid or expired.",
+      "cannot_connect": "Cannot connect to AUPU Cloud.",
+      "wrong_account": "This account cannot access the configured device.",
+      "invalid_phone": "Enter an 11-digit mainland China mobile number.",
+      "sms_cooldown": "Wait at least 60 seconds after the last request and check your phone.",
+      "cannot_send_sms": "SMS request rejected; no automatic retry.",
+      "sms_delivery_uncertain": "Delivery is uncertain. Enter the code if it arrived; it was not resent.",
+      "invalid_sms_code": "Enter six digits.",
+      "sms_login_rejected": "SMS login rejected. Check your code and account.",
+      "no_selected_device": "Select at least one device."
+    },
+    "abort": {
+      "no_devices": "No supported AUPU bathroom heater found in this account.",
+      "already_configured": "This device is already configured.",
+      "reauth_successful": "Reauthentication successful.",
+      "reconfigure_successful": "Configuration updated.",
+      "sms_flow_expired": "The local ten-minute login window expired.",
+      "sms_attempts_exhausted": "This login flow has exhausted its attempts."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Choose AUPU devices to load",
+        "description": "Uncheck any device to exclude it from Home Assistant. Leaving all checked keeps loading every device under this account, including ones added later.",
+        "data": {
+          "device_ids": "Devices to load"
+        }
+      }
+    },
+    "error": {
+      "no_selected_device": "Select at least one device."
+    },
+    "abort": {
+      "invalid_auth": "The access token is invalid or expired.",
+      "cannot_connect": "Cannot connect to AUPU Cloud.",
+      "no_devices": "No supported AUPU bathroom heater found in this account."
+    }
+  }
+}
