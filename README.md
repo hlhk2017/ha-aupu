@@ -37,7 +37,8 @@
 
 ## 安装与配置
 
-1. 备份现有同名目录，将 `custom_components/aupu` 复制到 HA 的 `/config/custom_components/aupu`。
+1. **HACS 安装（推荐）**：HACS → 集成 → 右上角菜单「自定义存储库」，仓库填 `https://github.com/hlhk2017/ha-aupu`，类别选「集成」，安装后重启 Home Assistant。
+   手动安装：备份现有同名目录，将 `custom_components/aupu` 复制到 HA 的 `/config/custom_components/aupu`。
 2. 重启 Home Assistant（首次加载自定义组件需要）。
 3. 「设置 → 设备与服务 → 添加集成」搜索 **奥普智能**。
 4. 登录方式二选一：
@@ -97,7 +98,7 @@ docs/HAR_ANALYSIS.md      抓包逐项分析
 - 从 Reqable `.reqable` 抓包 / HAR 中提取奥普 JWT（payload 含 `sub`/`jti`/`exp`），在线调用 `family/list2` 校验后，通过 `POST /api/services/aupu/set_token` 写回 HA 并重载集成。
 - 支持 `--detect` / `--once` / `--capture` / `--selftest`；图形界面支持定时自动同步（`auto_interval_min`）。
 - 一键抓包内置本地 HTTPS MITM 代理（复用 Reqable CA、临时 Windows 系统代理并带看门狗还原），调起 `wx96dd1fa5e4b53f8a` 小程序抓取令牌。
-- 工具目录含 `assets/` 小程序官方 logo 图标、`integration_patch/aupu`（1.1.0 带 `set_token` 与令牌有效性传感器）及 `_backup` 原始文件。
+- 工具目录含 `assets/` 小程序官方 logo 图标、`integration_patch/aupu`（与当前集成同步）及 `_backup` 原始文件。
   - 2026-12-25 在测试 HA 上实测：`--detect` 从 HAR 找到 1 个候选令牌且在线校验 `status=0`；`--once --force` 经 `aupu.set_token` 写回并重载成功；`aupu.set_token` 对非法令牌拒绝（HTTP 500 服务校验失败），对有效令牌返回 200，配置项保持 loaded。
 
 ## 多设备与筛选（1.2.0 起）
